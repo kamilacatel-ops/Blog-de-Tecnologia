@@ -1,0 +1,133 @@
+/* Definição de Variáveis CSS */
+:root {
+    --bg-principal: #f4f6f9;
+    --bg-card: #ffffff;
+    --cor-principal: #183C63;
+    --cor-texto: #333333;
+    --cor-texto-suave: #666666;
+    --borda-card: #183C63;
+    --cor-botao: #183C63;
+    --cor-botao-texto: #ffffff;
+}
+
+/* Modo Escuro (Ativado via JS adicionando a classe no body) */
+body.dark-mode {
+    --bg-principal: #121212;
+    --bg-card: #1e1e1e;
+    --cor-principal: #90caf9;
+    --cor-texto: #e0e0e0;
+    --cor-texto-suave: #aaaaaa;
+    --borda-card: #90caf9;
+    --cor-botao: #90caf9;
+    --cor-botao-texto: #121212;
+}
+
+/* Configuração Geral do Corpo */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-principal);
+    color: var(--cor-texto);
+    max-width: 100vw;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header {
+    background-color: var(--bg-card);
+    text-align: center;
+    padding: 24px;
+    border-bottom: 2px solid var(--borda-card);
+}
+
+header h1 {
+    color: var(--cor-principal);
+    margin: 0 0 8px 0;
+}
+
+#toggle-dark-mode {
+    margin-top: 12px;
+    padding: 8px 16px;
+    background-color: var(--cor-botao);
+    color: var(--cor-botao-texto);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* Container dos Cards */
+main {
+    display: flex;
+    flex-wrap: wrap; /* Pula para a linha de baixo se não couber */
+    justify-content: center;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Estilo dos Artigos (Cards) */
+article {
+    display: flex;
+    flex-direction: column; /* Organiza os itens de cima para baixo */
+    align-items: center;
+    text-align: center;
+    justify-content: space-between; /* Distribui o espaço igualmente */
+    
+    background-color: var(--bg-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 8px;
+    padding: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    
+    /* Flex Shorthand: Cresce (1), Encolhe (1) e busca manter 280px de largura ideal */
+    flex: 1 1 280px; 
+    max-width: 400px;
+}
+
+.card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 12px;
+}
+
+article h2 {
+    color: var(--cor-principal);
+    font-size: 1.3rem;
+    margin: 8px 0;
+}
+
+.author {
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+    margin-bottom: 8px;
+}
+
+.content {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-bottom: 16px;
+}
+
+.read-btn {
+    padding: 10px 20px;
+    background-color: var(--cor-botao);
+    color: var(--cor-botao-texto);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    transition: opacity 0.2s;
+}
+
+.read-btn:hover {
+    opacity: 0.9;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    color: var(--cor-texto-suave);
+}
